@@ -52,22 +52,22 @@ const half=k=>`
   <path d="M48 120 L54 190" stroke="${D}" stroke-width="16" stroke-linecap="round"/><path class="lc${k}" d="M48 120 L54 190" stroke-width="8" stroke-linecap="round"/>
   <ellipse class="lf${k}" cx="62" cy="196" rx="26" ry="12" stroke="${D}" stroke-width="5"/>
  </g>
- <path id="lip${k}" d="M-165 8 C-160 -72 -82 -114 -32 -103 Q0 -90 32 -103 C82 -114 160 -72 165 8 C160 96 82 146 0 146 C-82 146 -160 96 -165 8Z" stroke="${D}" stroke-width="6"/>
+ <path id="lip${k}" d="M-165 8 C-160 -72 -82 -114 -32 -103 Q0 -90 32 -103 C82 -114 160 -72 165 8 C160 96 82 146 0 146 C-82 146 -160 96 -165 8Z" stroke="${D}" stroke-width="6"/><path d="M-165 8 C-160 -72 -82 -114 -32 -103 Q0 -90 32 -103 C82 -114 160 -72 165 8 C160 96 82 146 0 146 C-82 146 -160 96 -165 8Z" fill="url(#lsh)"/>
  <path id="sh${k}" d="M-118 -62 C-90 -88 -60 -94 -36 -88 M60 116 C90 108 112 94 126 76" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".35"/>
- <path id="in${k}" stroke="${D}" stroke-width="5"/>
+ <path id="in${k}" stroke="${D}" stroke-width="5"/><path id="ins${k}" fill="url(#csh)"/>
  <g clip-path="url(#ci${k})">
   <g id="tg${k}"><ellipse cx="0" cy="-12" rx="80" ry="32" id="tgc${k}"/><path d="M0 -38 V6" stroke="#0003" stroke-width="4" stroke-linecap="round"/>
    ${k=='B'?`<g id="coat"><ellipse cx="-30" cy="-20" rx="26" ry="10" fill="#f1ecc0"/><ellipse cx="30" cy="-14" rx="30" ry="11" fill="#f1ecc0"/><circle cx="-4" cy="-30" r="6" fill="#e3dc9e"/></g>`:''}</g>
-  <g id="lt${k}">${teeth.map(x=>`<rect x="${x-16}" y="-26" width="32" height="76" rx="9" stroke="${D}" stroke-width="3"/>`).join('')}
+  <g id="lt${k}">${teeth.map(x=>`<rect x="${x-16}" y="-26" width="32" height="76" rx="9" stroke="${D}" stroke-width="3"/><rect x="${x-14}" y="-24" width="28" height="72" rx="8" fill="url(#tsh)"/>`).join('')}
    ${k=='B'?`<g class="spot">${teeth.map((x,i)=>`<ellipse cx="${x+(i%2?4:-3)}" cy="${-12+(i%3)*4}" rx="${6+i%3*2}" ry="5" fill="#7a4a17"/>`).join('')}</g>`:''}</g>
-  <g id="ut${k}">${teeth.map(x=>`<rect x="${x-16}" y="-60" width="32" height="88" rx="9" stroke="${D}" stroke-width="3"/>`).join('')}
+  <g id="ut${k}">${teeth.map(x=>`<rect x="${x-16}" y="-60" width="32" height="88" rx="9" stroke="${D}" stroke-width="3"/><rect x="${x-14}" y="-58" width="28" height="84" rx="8" fill="url(#tsh)"/>`).join('')}
    ${k=='B'?`<g class="spot">${teeth.map((x,i)=>`<ellipse cx="${x+(i%2?-4:3)}" cy="${8+(i%2)*6}" rx="${5+(i%2)*3}" ry="4.5" fill="#7a4a17"/>`).join('')}</g>`:
    `<g class="shine">${teeth.map(x=>`<rect x="${x-9}" y="4" width="5" height="14" rx="2.5" fill="#fff"/>`).join('')}</g>`}</g>
  </g>
  <path id="io${k}" stroke="${D}" stroke-width="5" fill="none"/>`;
 const eye=k=>`<g id="eye${k}">
-  <g id="eog${k}" clip-path="url(#ce)"><circle r="32" fill="#fff"/><g id="pu${k}"><circle r="14" fill="${D}"/><circle cx="5" cy="-5" r="5" fill="#fff"/></g><rect id="lid${k}" x="-40" y="-40" width="80" height="0"/></g>
-  <circle id="eo${k}" r="32" fill="none" stroke="${D}" stroke-width="5"/>
+  <g id="eog${k}" clip-path="url(#ce)"><circle r="32" fill="#fff"/><circle r="32" fill="url(#esh)"/><g id="pu${k}"><circle r="17" fill="${k=='F'?'#3b8fe0':'#9a8540'}" stroke="${D}" stroke-width="2"/><circle r="9" fill="${D}"/><circle cx="6" cy="-6" r="5" fill="#fff"/><circle cx="-5" cy="6" r="2.5" fill="#fff"/></g><rect id="lid${k}" x="-40" y="-40" width="80" height="0"/></g>
+  <circle id="eo${k}" r="32" fill="none" stroke="${D}" stroke-width="5"/>${k=='F'?`<path d="M20 -24 l9 -9 M27 -14 l12 -4 M9 -30 l4 -12" stroke="${D}" stroke-width="5" stroke-linecap="round"/>`:`<path id="bag" d="M-22 40 Q0 50 22 40 M-14 48 Q0 53 14 48" stroke="#6b5a2a" stroke-width="4" fill="none" stroke-linecap="round"/>`}
   <path id="ec${k}" fill="none" stroke="${D}" stroke-width="6" stroke-linecap="round"/>
   <path id="br${k}" d="M-20 0 L20 0" stroke="${D}" stroke-width="6" stroke-linecap="round"/></g>`;
 const arm=k=>`<path id="ao${k}" fill="none" stroke="${D}" stroke-width="17" stroke-linecap="round"/><path id="ai${k}" fill="none" stroke-width="8" stroke-linecap="round"/><circle id="hd${k}" r="15" stroke="${D}" stroke-width="5"/>`;
@@ -78,10 +78,11 @@ const foods={
  apple:`<path d="M0 -30 C30 -52 60 -30 56 6 C52 40 26 58 10 52 C4 50 -4 50 -10 52 C-26 58 -52 40 -56 6 C-60 -30 -30 -52 0 -30Z" fill="#7ad13b" stroke="${D}" stroke-width="5"/><path d="M0 -30 L4 -54" stroke="#6b4a2a" stroke-width="6" stroke-linecap="round"/><path d="M6 -48 C20 -66 40 -60 44 -52 C30 -44 16 -42 6 -48Z" fill="#3fbf4a" stroke="${D}" stroke-width="4"/><ellipse cx="-30" cy="-6" rx="8" ry="14" fill="#fff" opacity=".6"/>`,
  coffee:`<path d="M-40 -26 H40 L32 46 C30 54 -30 54 -32 46Z" fill="#fff" stroke="${D}" stroke-width="5"/><rect x="-38" y="0" width="76" height="16" fill="#e8434f"/><path d="M40 -10 C64 -10 64 26 36 26" fill="none" stroke="${D}" stroke-width="7"/><ellipse cx="0" cy="-26" rx="40" ry="9" fill="#6b3a1e" stroke="${D}" stroke-width="5"/><path d="M-14 -44 C-24 -56 -4 -64 -14 -78 M10 -44 C0 -56 20 -64 10 -78" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`
 };
+for(const k of['garlic','onion','apple','mint']){const m=foods[k].match(/d="([^"]+)"/);foods[k]+=`<path d="${m[1]}" fill="url(#ball)"/>`}
 const star=`<path d="M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1Z" fill="#fff"/>`;
 const puff=`<g filter="url(#bl)"><circle r="26" fill="#8fd14f"/><circle cx="22" cy="-10" r="20" fill="#a6dc5a"/><circle cx="-18" cy="-8" r="18" fill="#76b83c"/></g>`;
 const germ=`<g id="gs">${Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return `<circle cx="${Math.cos(a)*46}" cy="${Math.sin(a)*46}" r="10" fill="#4f9e3a" stroke="${D}" stroke-width="4"/>`}).join('')}
- <circle r="46" fill="#5fb84a" stroke="${D}" stroke-width="5"/><circle cx="-22" cy="16" r="6" fill="#3f8a30"/><circle cx="26" cy="22" r="4" fill="#3f8a30"/>
+ <circle r="46" fill="#5fb84a" stroke="${D}" stroke-width="5"/><circle r="44" fill="url(#ball)"/><circle cx="-22" cy="16" r="6" fill="#3f8a30"/><circle cx="26" cy="22" r="4" fill="#3f8a30"/>
  <circle cx="-16" cy="-14" r="15" fill="#fff" stroke="${D}" stroke-width="4"/><circle cx="18" cy="-16" r="17" fill="#fff" stroke="${D}" stroke-width="4"/><circle id="gp1" cx="-14" cy="-12" r="6" fill="${D}"/><circle id="gp2" cx="20" cy="-14" r="7" fill="${D}"/>
  <path id="gm" fill="${D}" stroke="${D}" stroke-width="4" stroke-linejoin="round"/></g>`;
 const brush=`<g id="brush"><rect x="-190" y="-11" width="190" height="22" rx="11" fill="#2f8cff" stroke="${D}" stroke-width="5"/><rect x="-250" y="-15" width="66" height="30" rx="12" fill="#2f8cff" stroke="${D}" stroke-width="5"/>
@@ -95,11 +96,17 @@ svg.innerHTML=`<defs>
  <clipPath id="ciB"><path id="ipB"/></clipPath><clipPath id="ciF"><path id="ipF"/></clipPath><clipPath id="ce"><circle r="31"/></clipPath>
  <filter id="bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5"/></filter>
  <filter id="gl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="lsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+ <radialGradient id="csh" cx=".5" cy=".5" r=".6"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+ <linearGradient id="tsh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".35" stop-color="#fff" stop-opacity=".3"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+ <radialGradient id="esh" cx=".45" cy=".4" r=".6"><stop offset=".6" stop-color="#cfe0f0" stop-opacity="0"/><stop offset="1" stop-color="#9fb4cc" stop-opacity=".7"/></radialGradient>
+ <radialGradient id="ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
  <radialGradient id="vg" cx=".5" cy=".5" r=".7"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
 </defs>
 <rect width="270" height="960" fill="#f25fd2"/><rect x="270" width="270" height="960" fill="#33dcc0"/>
 <g id="rays">${rays}</g><rect width="540" height="960" fill="url(#vg)"/>
 <g id="cam"><g id="chr">
+ <ellipse cx="0" cy="208" rx="150" ry="15" fill="#000" opacity=".18"/>
  <g id="puffs">${Array.from({length:9},()=>`<g class="pf">${puff}</g>`).join('')}</g>
  <g id="sq">${[0,1,2].map(i=>`<path class="sqg" d="M0 0 q-12 -12 0 -24 q12 -12 0 -24" stroke="#7fd13a" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}</g>
  <g clip-path="url(#cL)">${half('B')}</g><g clip-path="url(#cR)">${half('F')}</g>
@@ -159,7 +166,7 @@ function render(t){
  for(const k of'BF'){const c=C[k],f=fc[k],s=k=='B'?-1:1;
    const cL=k=='B'?f.c:fc.B.c, cR=k=='F'?f.c:fc.F.c;
    const ip=`M-122 ${5+cL} Q-100 ${U} 0 ${U} Q100 ${U} 122 ${5+cR} Q100 ${L} 0 ${L} Q-100 ${L} -122 ${5+cL}Z`;
-   set('ip'+k,{d:ip});set('in'+k,{d:ip,fill:c.cav});set('io'+k,{d:ip});set('lip'+k,{fill:c.lip});
+   set('ip'+k,{d:ip});set('ins'+k,{d:ip});set('in'+k,{d:ip,fill:c.cav});set('io'+k,{d:ip});set('lip'+k,{fill:c.lip});
    for(const e of document.querySelectorAll('.lc'+k))set(e,{stroke:c.lip});for(const e of document.querySelectorAll('.lf'+k))set(e,{fill:c.lip});
    set('ut'+k,{transform:`translate(0 ${U})`,fill:c.tooth});set('lt'+k,{transform:`translate(0 ${L})`,fill:c.tooth});
    set('tg'+k,{transform:`translate(0 ${L})`});set('tgc'+k,{fill:c.tg});
@@ -178,7 +185,7 @@ function render(t){
    set('ao'+k,{d:ad});set('ai'+k,{d:ad,stroke:c.lip});set('hd'+k,{cx:f.hx,cy:f.hy,fill:c.lip});
  }
  spots.forEach(e=>set(e,{opacity:cl((d-.25)/.6)}));
- set('coat',{opacity:cl((d-.3)/.6)});
+ set('coat',{opacity:cl((d-.3)/.6)});set('bag',{opacity:cl((d-.3)/.5)});
  /* câmera */
  const zr=Math.min(ep(t,20.2,20.9),1-ep(t,22.6,23.2)), z=1+.85*zr;
  const fxp=lerp(0,95,zr), fyp=lerp(0,-70,zr), bob=Math.sin(t*3)*4;
