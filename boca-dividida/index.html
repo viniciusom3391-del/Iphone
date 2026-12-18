@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boca dividida: bafo x hálito fresco</title>
-<meta name="claude:search" content="Animação vertical de desenho animado com uma boca-personagem dividida ao meio: o lado esquerdo tem bafo, dentes amarelos e nuvens verdes, o direito tem hálito fresco, dentes brancos e brilhos. Comidas caem em cada lado (alho, hortelã, cebola, maçã, café) com X e check em neon, aparece uma bactéria e a escova de dentes limpa tudo. Estilo de vídeo curto de Reels ou Shorts, sujo vs saudável.">
+<meta name="claude:search" content="Animação vertical de desenho animado com uma boca-personagem dividida ao meio: o lado esquerdo tem bafo, dentes amarelos e nuvens verdes, o direito tem hálito fresco, dentes brancos e brilhos. Comidas caem em cada lado (alho, hortelã, cebola, maçã, café) com X e check em neon, sem textos na tela, aparece uma bactéria e a escova de dentes limpa tudo. Estilo de vídeo curto de Reels ou Shorts, sujo vs saudável.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -99,9 +99,6 @@ svg.innerHTML=`<defs>
 </defs>
 <rect width="270" height="960" fill="#f25fd2"/><rect x="270" width="270" height="960" fill="#33dcc0"/>
 <g id="rays">${rays}</g><rect width="540" height="960" fill="url(#vg)"/>
-<text class="t" x="135" y="92" text-anchor="middle" font-size="46" fill="#fff" stroke-width="10">BAFO</text>
-<text class="t" x="405" y="80" text-anchor="middle" font-size="34" fill="#fff" stroke-width="9">HÁLITO</text>
-<text class="t" x="405" y="114" text-anchor="middle" font-size="34" fill="#fff" stroke-width="9">FRESCO</text>
 <g id="cam"><g id="chr">
  <g id="puffs">${Array.from({length:9},()=>`<g class="pf">${puff}</g>`).join('')}</g>
  <g id="sq">${[0,1,2].map(i=>`<path class="sqg" d="M0 0 q-12 -12 0 -24 q12 -12 0 -24" stroke="#7fd13a" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}</g>
@@ -115,7 +112,6 @@ svg.innerHTML=`<defs>
  <g id="food">${Object.entries(foods).map(([k,v])=>`<g id="f_${k}">${v}</g>`).join('')}</g>
 </g></g>
 ${mark('mx',XX,'#ff2e55')}${mark('mc',CK,'#2bff6a')}${mark('big',CK,'#2bff6a')}
-<g id="cap"><rect id="capr" y="824" height="58" rx="29" fill="#fff" stroke="${D}" stroke-width="5"/><text id="capt" class="t" x="270" y="864" text-anchor="middle" font-size="30" fill="${D}" stroke-width="0"></text></g>
 <rect id="flash" width="540" height="960" fill="#fff" opacity="0"/>`;
 
 const pf=[...document.querySelectorAll('.pf')],sqg=[...document.querySelectorAll('.sqg')],sp=[...document.querySelectorAll('.sp')],fm=[...document.querySelectorAll('.fm')];
@@ -227,10 +223,6 @@ function render(t){
  /* espuma */
  fm.forEach((e,i)=>{const [x,y]=foamPos[i],a=win(t,23.7+i*.06,27,.25);
    set(e,{cx:x+Math.sin(t*5+i)*4,cy:y+Math.cos(t*4+i)*4,transform:`scale(1)`,opacity:a*.95,r:(10+i%4*5)*(.6+.4*a)});});
- /* legenda */
- const cp=caps.filter(c=>t>=c[0]).pop()[1];
- const ct=$('capt');if(ct.textContent!==cp)ct.textContent=cp;
- const w=Math.max(160,ct.getComputedTextLength()+56);set('capr',{x:270-w/2,width:w});
  set('flash',{opacity:Math.max(1-p(t,0,.35),p(t,29.65,30))});
 }
 window.render=render;
